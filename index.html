@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Just for you, Joy 🌹</title>
+    <style>
+        body { background-color: #fef2f2; font-family: 'Segoe UI', sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; text-align: center; }
+        #container { background: white; padding: 40px; border-radius: 30px; box-shadow: 0 10px 30px rgba(0,0,0,0.08); max-width: 400px; }
+        h1 { color: #be185d; font-size: 24px; margin-bottom: 30px; line-height: 1.4; }
+        .btn-group { position: relative; height: 120px; }
+        button { padding: 12px 25px; font-size: 16px; border: none; border-radius: 20px; cursor: pointer; transition: 0.3s; margin: 5px; }
+        #yes-btn { background-color: #db2777; color: white; }
+        #no-btn { background-color: #e5e7eb; color: #4b5563; position: absolute; }
+        #roses { font-size: 60px; display: none; }
+    </style>
+</head>
+<body>
+
+    <div id="container">
+        <h1 id="text">Hey Joy! I was just sitting here thinking about something... and I had to tell you. 😊</h1>
+        <div class="btn-group">
+            <button id="yes-btn" onclick="nextStep()">What is it?</button>
+            <button id="no-btn" onmouseover="moveButton()">I'm busy</button>
+        </div>
+        <div id="roses">🌹🌹🌹</div>
+    </div>
+
+    <script>
+        let step = 0;
+        const scenarios = [
+            { text: "Hey Joy! I was just sitting here thinking about something... and I had to tell you. 😊", yes: "What is it?", no: "I'm busy" },
+            { text: "You are honestly the prettiest girl I’ve ever seen. Every time I see you, I’m just caught off guard by it. ✨", yes: "Tell me more", no: "Stop it" },
+            { text: "And it’s not just that—your personality is truly the best. You’re just amazing, Joy. I really appreciate you. ❤️", yes: "Aww, thanks! 😊", no: "Wait, really?" }
+        ];
+
+        function moveButton() {
+            const btn = document.getElementById('no-btn');
+            btn.style.left = (Math.random() * 200) + 'px';
+            btn.style.top = (Math.random() * 100) + 'px';
+        }
+
+        function nextStep() {
+            step++;
+            if (step < scenarios.length) {
+                document.getElementById('text').innerText = scenarios[step].text;
+                document.getElementById('yes-btn').innerText = scenarios[step].yes;
+                document.getElementById('no-btn').innerText = scenarios[step].no;
+            } else {
+                document.getElementById('text').innerText = "You're truly special, Joy. 😊✨";
+                document.getElementById('yes-btn').style.display = 'none';
+                document.getElementById('no-btn').style.display = 'none';
+                document.getElementById('roses').style.display = 'block';
+            }
+        }
+    </script>
+</body>
+</html>
+
